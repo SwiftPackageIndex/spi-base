@@ -11,6 +11,8 @@ stages:
 
 build:
   stage: build
+  tags:
+    - spi-server-deploy
   script:
     - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
     - docker build --pull -t $IMAGE .
@@ -19,6 +21,8 @@ build:
 
 .release_defaults: &release_defaults
   stage: release
+  tags:
+    - spi-server-deploy
   script: |
     docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
     docker pull $IMAGE
