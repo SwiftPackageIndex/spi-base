@@ -26,6 +26,7 @@ test:
     - spi-server-deploy
   image: $IMAGE
   script: |
+    docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
     echo "test"
     printenv
     echo "docker"
