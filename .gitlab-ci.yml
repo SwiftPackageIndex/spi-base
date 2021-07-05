@@ -28,16 +28,18 @@ test:
   script: |
     echo "test"
     printenv
-    which swift
-    which curl
-    which git
-    which make
-    which unzip
-    swift --version
-    curl --version
-    git --version
-    make --version
-    unzip --version
+    echo "docker"
+    docker run --rm -it $IMAGE swift --version
+    # which swift
+    # which curl
+    # which git
+    # which make
+    # which unzip
+    # swift --version
+    # curl --version
+    # git --version
+    # make --version
+    # unzip --version
 
 
 .release_defaults: &release_defaults
