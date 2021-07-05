@@ -46,7 +46,7 @@ test:
 
 release-latest:
   only:
-    - master
+    - main
   variables:
     RELEASE_IMAGE: $CI_REGISTRY_IMAGE:latest
   <<: *release_defaults
