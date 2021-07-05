@@ -29,7 +29,7 @@ test:
     echo "test"
     printenv
     echo "docker"
-    docker run --rm -it $IMAGE swift --version
+    docker run --rm $IMAGE swift --version
     # which swift
     # which curl
     # which git
