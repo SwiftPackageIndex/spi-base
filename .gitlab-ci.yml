@@ -24,9 +24,9 @@ test:
   stage: test
   tags:
     - spi-server-deploy
-  image: $IMAGE
-    entrypoint: ["/bin/sh"]
   script: |
+    echo "test"
+    printenv
     which swift
     which curl
     which git
