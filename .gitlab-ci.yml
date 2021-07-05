@@ -24,6 +24,7 @@ test:
   stage: test
   tags:
     - spi-server-deploy
+  image: $IMAGE
   script: |
     echo "test"
     printenv
