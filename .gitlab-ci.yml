@@ -25,6 +25,7 @@ test:
   tags:
     - spi-server-deploy
   image: $IMAGE
+    entrypoint: ["/bin/sh"]
   script: |
     which swift
     which curl
