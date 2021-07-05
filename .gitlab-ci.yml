@@ -24,23 +24,13 @@ test:
   stage: test
   tags:
     - spi-server-deploy
-  image: $IMAGE
   script: |
     docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
-    echo "test"
-    printenv
-    echo "docker"
     docker run --rm $IMAGE swift --version
-    # which swift
-    # which curl
-    # which git
-    # which make
-    # which unzip
-    # swift --version
-    # curl --version
-    # git --version
-    # make --version
-    # unzip --version
+    docker run --rm $IMAGE curl --version
+    docker run --rm $IMAGE git --version
+    docker run --rm $IMAGE make --version
+    docker run --rm $IMAGE unzip --version
 
 
 .release_defaults: &release_defaults
