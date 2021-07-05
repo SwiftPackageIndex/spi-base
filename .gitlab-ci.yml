@@ -26,6 +26,11 @@ test:
     - spi-server-deploy
   image: $IMAGE
   script: |
+    which swift
+    which curl
+    which git
+    which make
+    which unzip
     swift --version
     curl --version
     git --version
