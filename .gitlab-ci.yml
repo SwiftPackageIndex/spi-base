@@ -30,7 +30,7 @@ test:
     docker run --rm $IMAGE curl --version
     docker run --rm $IMAGE git --version
     docker run --rm $IMAGE make --version
-    docker run --rm $IMAGE unzip --version
+    docker run --rm $IMAGE unzip -v
 
 
 .release_defaults: &release_defaults
