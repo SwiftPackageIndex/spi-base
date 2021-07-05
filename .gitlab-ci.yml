@@ -1,0 +1,43 @@
+image: docker:20.10.7
+
+variables:
+  IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA
+
+
+stages:
+  - build
+  - release
+
+
+build:
+  stage: build
+  script:
+    - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
+    - docker build --pull -t $IMAGE .
+    - docker push $IMAGE
+
+
+.release_defaults: &release_defaults
+  stage: release
+  script: |
+    docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
+    docker pull $IMAGE
+    docker tag $IMAGE $RELEASE_IMAGE
+    docker push $RELEASE_IMAGE
+
+
+release-latest:
+  only:
+    - master
+  variables:
+    RELEASE_IMAGE: $CI_REGISTRY_IMAGE:latest
+  <<: *release_defaults
+
+
+release-tag:
+  only:
+    - tags
+    - branches
+  variables:
+    RELEASE_IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME
+  <<: *release_defaults
