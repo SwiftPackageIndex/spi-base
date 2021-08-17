@@ -1,5 +1,6 @@
-FROM swiftlang/swift@sha256:a0d75888a49938175bb4da3a3d6e3ab5cdf3095fe71ed427ee4a03a05a78336d
-    # ^^ swift-5.5-DEVELOPMENT-SNAPSHOT-2021-06-26-a
+FROM swiftlang/swift@sha256:64dce17379e0add2acae3a935f8fa3a3bbdbe2232e2a3fa1f1512fa90d25a7f1
+    # ^^ swift-5.5-DEVELOPMENT-SNAPSHOT-2021-08-11-a
+    # nightly-5.5-focal from https://hub.docker.com/r/swiftlang/swift/tags?page=1&ordering=last_updated
 # FROM ubuntu:18.04  # fails (missing system libxml2.so.2)
 # FROM vapor/ubuntu:18.04  # fails with invalid linker name in argument '-fuse-ld=gold'
 
