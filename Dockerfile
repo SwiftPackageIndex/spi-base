@@ -1,7 +1,9 @@
 FROM swift:5.5.1-focal
 
 # install required tools
-RUN apt-get update && apt-get install -y curl git make unzip
+RUN apt-get update && apt-get install -y curl git make unzip \
+    sqlite3 libsqlite3-dev  # dependencies for building SPM
+
 
 # install swift toolchain so we can run `swift package dump-package`
 # (enable this whenever we need to support an upcoming Swift version before updating the
