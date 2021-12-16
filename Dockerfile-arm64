@@ -1,4 +1,4 @@
-FROM swiftarm/swift:5.5.1-ubuntu-focal
+FROM swiftarm/swift:5.5.2-ubuntu-focal
 
 # install required tools
 RUN apt-get update && apt-get install -y curl git make unzip \
