@@ -2,7 +2,8 @@ FROM swiftlang/swift:nightly-5.7-focal
 
 # install required tools
 RUN apt-get update && apt-get install -y curl git make unzip \
-    sqlite3 libsqlite3-dev  # dependencies for building SPM
+    sqlite3 libsqlite3-dev  `# dependencies for building SPM` \
+    libcurl4-openssl-dev    `# Foundation networking`
 
 
 # install swift toolchain so we can run `swift package dump-package`
