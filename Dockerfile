@@ -1,4 +1,4 @@
-FROM swiftlang/swift:nightly-5.7-focal
+FROM swift:5.7-focal
 
 # install required tools
 RUN apt-get update && apt-get install -y curl git make unzip \
