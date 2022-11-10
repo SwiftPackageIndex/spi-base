@@ -1,4 +1,4 @@
-FROM swift:5.7-focal
+FROM swift:5.7.1-focal
 
 # install required tools
 RUN apt-get update && apt-get install -y curl git make unzip \
