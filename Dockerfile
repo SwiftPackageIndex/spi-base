@@ -1,4 +1,5 @@
-FROM swift:5.8.0-focal
+# swiftlang/swift:nightly-5.9-focal
+FROM swiftlang/swift@sha256:61b96c099daf37c07dd03cc4c7a8c07f41c91df1a6ed8cf3d433387f0a719a9c
 
 # install required tools
 RUN apt-get update && apt-get install -y curl git make unzip \
