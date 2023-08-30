@@ -2,9 +2,14 @@
 FROM swiftlang/swift@sha256:29e7c55bd479280dcd6261f3c11963d2c9acdb4e6ff1dcf6aa689e79e25ca1ee
 
 # install required tools
-RUN apt-get update && apt-get install -y curl git make unzip \
+RUN apt-get update \
+    && apt-get dist-upgrade -y \
+    && apt-get install -y \
+    ca-certificates tzdata \
+    curl git make unzip \
     sqlite3 libsqlite3-dev  `# dependencies for building SPM` \
-    libcurl4-openssl-dev    `# Foundation networking`
+    libcurl4-openssl-dev    `# Foundation networking` \
+    && rm -r /var/lib/apt/lists/*
 
 
 # install swift toolchain so we can run `swift package dump-package`
