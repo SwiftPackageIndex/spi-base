@@ -1,5 +1,6 @@
-# swiftlang/swift:nightly-5.9-jammy 2023-09-01
-FROM swiftlang/swift@sha256:c4b634f509a17121a570c6e36aaed2bdcae38c87d1d207c397c7135282638877
+# swiftlang/swift:nightly-5.9-jammy
+# Tag: swift-5.9-DEVELOPMENT-SNAPSHOT-2023-09-05-a
+FROM swiftlang/swift@sha256:fa9b616253bd8781be73df16d95408820507b254cbe1b5cfac19b90a413f55bb
 
 # install required tools
 RUN apt-get update \
