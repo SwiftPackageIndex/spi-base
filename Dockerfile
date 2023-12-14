@@ -1,4 +1,4 @@
-FROM swift:5.9.1-jammy
+FROM swift:5.9.2-jammy
 
 # install required tools
 RUN apt-get update \
