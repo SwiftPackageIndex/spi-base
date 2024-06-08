@@ -1,4 +1,5 @@
-FROM swift:5.10.0-jammy
+# swiftlang/swift:nightly-6.0-jammy as of May 26
+FROM swiftlang/swift@sha256:30154112a700a5a95fd1760716bd2040e8b735f54f081a4865823abdec67d17e
 
 # install required tools
 RUN apt-get update \
