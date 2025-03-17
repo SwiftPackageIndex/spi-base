@@ -1,4 +1,5 @@
-FROM swift:6.0.3-jammy
+# swift-6.1-DEVELOPMENT-SNAPSHOT-2025-03-12-a
+FROM swiftlang/swift@sha256:7b9e690dc9253ae6ca86f5f7f9552e648febc47a2f731ffdfc0cd255b042336c
 
 # install required tools
 RUN apt-get update \
