@@ -1,5 +1,6 @@
-# swift-6.1-DEVELOPMENT-SNAPSHOT-2025-03-12-a
-FROM swiftlang/swift@sha256:7b9e690dc9253ae6ca86f5f7f9552e648febc47a2f731ffdfc0cd255b042336c
+# nightly-6.1-jammy
+# swift-6.1-DEVELOPMENT-SNAPSHOT-2025-03-20-a
+FROM swiftlang/swift@sha256:ace168ac74bcb2482df6b1380838c4afd64b151a97382a276c6d85a44777e1c2
 
 # install required tools
 RUN apt-get update \
