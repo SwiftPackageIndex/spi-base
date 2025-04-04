@@ -1,4 +1,4 @@
-FROM swift:6.0.3-jammy
+FROM swift:6.1.0-jammy
 
 # install required tools
 RUN apt-get update \
