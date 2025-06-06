@@ -10,3 +10,9 @@ RUN apt-get update \
     sqlite3 libsqlite3-dev  `# dependencies for building SPM` \
     libcurl4-openssl-dev    `# Foundation networking` \
     && rm -r /var/lib/apt/lists/*
+
+# install xcbeautify
+ARG XCBEAUTIFY_VERSION=2.28.0
+RUN git clone https://github.com/cpisciotta/xcbeautify.git
+RUN cd xcbeautify && git checkout $XCBEAUTIFY_VERSION && make install
+RUN cd .. && rm -rf xcbeautify
