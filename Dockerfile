@@ -11,12 +11,8 @@ RUN apt-get update \
     libcurl4-openssl-dev    `# Foundation networking` \
     && rm -r /var/lib/apt/lists/*
 
-
-# install swift toolchain so we can run `swift package dump-package`
-# (enable this whenever we need to support an upcoming Swift version before updating the
-# base image's swift version)
-# WORKDIR /
-# RUN mkdir swift-5.4 \
-#     && cd swift-5.4 \
-#     && curl https://swift.org/builds/swift-5.4-release/ubuntu1804/swift-5.4-RELEASE/swift-5.4-RELEASE-ubuntu18.04.tar.gz \
-#     | tar -xvz --strip-components 1
+# install xcbeautify
+ARG XCBEAUTIFY_VERSION=2.28.0
+RUN git clone https://github.com/cpisciotta/xcbeautify.git
+RUN cd xcbeautify && git checkout $XCBEAUTIFY_VERSION && make install
+RUN cd .. && rm -rf xcbeautify
