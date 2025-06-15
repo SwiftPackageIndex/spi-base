@@ -17,6 +17,7 @@ build:
   script: |
     echo IMAGE: $IMAGE
     docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
+    echo "Removing container-builder (will be recreated). This might log an error if the container-builder wasn't running."
     docker buildx rm -f container-builder || true
     docker buildx create \
       --name container-builder \
