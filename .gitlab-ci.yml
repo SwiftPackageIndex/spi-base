@@ -13,7 +13,7 @@ stages:
 build:
   stage: build
   tags:
-    - spi-server-deploy
+    - spi-builder
   script: |
     echo IMAGE: $IMAGE
     docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
@@ -30,7 +30,7 @@ build:
 test:
   stage: test
   tags:
-    - spi-server-deploy
+    - spi-builder
   script: |
     docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
     docker run --rm $IMAGE swift --version
@@ -43,7 +43,7 @@ test:
 .release_defaults: &release_defaults
   stage: release
   tags:
-    - spi-server-deploy
+    - spi-builder
   script: |
     docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
     docker pull $IMAGE
