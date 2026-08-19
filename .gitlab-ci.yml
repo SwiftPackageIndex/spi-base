@@ -3,25 +3,20 @@ image: docker:20.10.7
 variables:
   IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA
 
+
 stages:
   - build
   - test
   - release
 
+
 build:
-  image: docker:latest
   stage: build
-  services:
-    - docker:dind
-  variables:
-    # This instructs Docker not to start over TLS, which is often easier
-    # for basic setups on shared runners.
-    DOCKER_TLS_CERTDIR: ""
-  before_script:
-    # Authenticate to the GitLab Container Registry using built-in variables
-    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
+  tags:
+    - spi-server-deploy
   script: |
     echo IMAGE: $IMAGE
+    docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
     echo "Removing container-builder (will be recreated). This might log an error if the container-builder wasn't running."
     docker buildx rm -f container-builder || true
     docker buildx create \
@@ -31,8 +26,11 @@ build:
     docker buildx build --platform=linux/amd64,linux/arm64 --pull --push -t $IMAGE .
     docker buildx rm -f container-builder || true
 
+
 test:
   stage: test
+  tags:
+    - spi-server-deploy
   script: |
     docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
     docker run --rm $IMAGE swift --version
@@ -44,6 +42,8 @@ test:
 
 .release_defaults: &release_defaults
   stage: release
+  tags:
+    - spi-server-deploy
   script: |
     docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
     docker pull $IMAGE
@@ -58,6 +58,7 @@ release-latest:
   variables:
     RELEASE_IMAGE: $CI_REGISTRY_IMAGE:latest
   <<: *release_defaults
+
 
 release-tag:
   only:
