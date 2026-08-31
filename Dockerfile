@@ -17,3 +17,21 @@ ARG XCBEAUTIFY_VERSION=2.28.0
 RUN git clone https://github.com/cpisciotta/xcbeautify.git
 RUN cd xcbeautify && git checkout $XCBEAUTIFY_VERSION && make install
 RUN cd .. && rm -rf xcbeautify
+
+# Add Docker's official GPG key:
+RUN install -m 0755 -d /etc/apt/keyrings
+RUN curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+RUN chmod a+r /etc/apt/keyrings/docker.asc
+
+# Add the repository to apt sources:
+RUN tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+
+# Install docker CLI
+RUN apt-get update && apt-get install -y docker-ce-cli
